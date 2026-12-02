@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NCEA Level 1 Chinese Vocab Game</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d1d1b;--mut:#6b6a64;--card:#fff;--bd:#d9d5cb;--ac:#b3261e;--ok:#1b7f4b;--okb:#dff3e7;--no:#b3261e;--nob:#fbe4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181816;--fg:#f0eee8;--mut:#a3a199;--card:#242421;--bd:#3d3b36;--ac:#ef7d73;--ok:#6fd49c;--okb:#173a28;--no:#ef7d73;--nob:#4a1f1b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181816;--fg:#f0eee8;--mut:#a3a199;--card:#242421;--bd:#3d3b36;--ac:#ef7d73;--ok:#6fd49c;--okb:#173a28;--no:#ef7d73;--nob:#4a1f1b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:20px 0 8px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 14px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>button{flex:1 1 140px}
+.bar{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:10px;gap:8px}
+.q{text-align:center;padding:24px 12px}.hz{font-size:3rem;line-height:1.2}.py{color:var(--mut);font-size:1.1rem}
+.opts{display:grid;gap:8px}.opts button{text-align:left;padding:12px 14px}
+.opts button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opts button.no{background:var(--nob);border-color:var(--no);color:var(--no)}
+.fb{min-height:1.6em;text-align:center;margin:10px 0;font-weight:600}
+.big{font-size:2.2rem;text-align:center;margin:8px 0}
+ol,ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.w{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.w span:last-child{color:var(--mut);text-align:right}
+</style></head><body><div id="app"></div>
+<script>
+const RAW={
+"Family & People":`爸爸|bà ba|dad, father
+妈妈|mā ma|mum, mother
+哥哥|gē ge|older brother
+姐姐|jiě jie|older sister
+弟弟|dì di|younger brother
+妹妹|mèi mei|younger sister
+爷爷|yé ye|grandfather
+奶奶|nǎi nai|grandmother
+朋友|péng yǒu|friend
+老师|lǎo shī|teacher
+同学|tóng xué|classmate
+医生|yī shēng|doctor
+家人|jiā rén|family member(s)
+外国人|wài guó rén|foreigner
+学生|xué sheng|student`,
+"Time & Dates":`今天|jīn tiān|today
+明天|míng tiān|tomorrow
+昨天|zuó tiān|yesterday
+今年|jīn nián|this year
+明年|míng nián|next year
+去年|qù nián|last year
+星期|xīng qī|week
+周末|zhōu mò|weekend
+现在|xiàn zài|now
+早上|zǎo shàng|morning (early, casual)
+下午|xià wǔ|afternoon
+晚上|wǎn shàng|evening
+中午|zhōng wǔ|noon
+小时|xiǎo shí|hour
+分钟|fēn zhōng|minute
+时间|shí jiān|time
+每天|měi tiān|every day
+最近|zuì jìn|recently, lately
+有时候|yǒu shí hou|sometimes
+马上|mǎ shàng|immediately`,
+"Food & Drink":`茶|chá|tea
+果汁|guǒ zhī|juice
+牛奶|niú nǎi|milk (cow’s)
+可乐|kě lè|coke
+水果|shuǐ guǒ|fruit
+苹果|píng guǒ|apple
+面包|miàn bāo|bread
+米饭|mǐ fàn|cooked rice
+面条|miàn tiáo|noodles
+饺子|jiǎo zi|dumpling
+包子|bāo zi|steamed bun
+鸡蛋|jī dàn|egg
+蛋糕|dàn gāo|cake
+好吃|hǎo chī|delicious
+饿|è|hungry
+渴|kě|thirsty
+早饭|zǎo fàn|breakfast
+午饭|wǔ fàn|lunch
+晚饭|wǎn fàn|dinner
+吃|chī|to eat
+喝|hē|to drink`,
+"School":`学校|xué xiào|school
+教室|jiào shì|classroom
+书|shū|book
+书包|shū bāo|school bag
+功课|gōng kè|homework
+考试|kǎo shì|examination, test
+数学|shù xué|Maths
+科学|kē xué|Science
+体育|tǐ yù|PE
+音乐|yīn yuè|Music
+美术|měi shù|Art
+课|kè|lesson
+学习|xué xí|to study
+写|xiě|to write
+练习|liàn xí|practice
+图书馆|tú shū guǎn|library
+校服|xiào fú|school uniform
+上课|shàng kè|to attend lessons
+下课|xià kè|class dismissed
+放假|fàng jià|to have a holiday`,
+"Places":`医院|yī yuàn|hospital
+公园|gōng yuán|park
+商店|shāng diàn|shop
+商场|shāng chǎng|shopping mall
+饭馆|fàn guǎn|restaurant
+电影院|diàn yǐng yuàn|cinema
+动物园|dòng wù yuán|zoo
+火车站|huǒ chē zhàn|train station
+飞机场|fēi jī chǎng|airport
+海边|hǎi biān|beach, seaside
+山|shān|mountain, hill
+河|hé|river
+中国|zhōng guó|China
+新西兰|xīn xī lán|New Zealand
+美国|měi guó|USA
+英国|yīng guó|the United Kingdom
+北京|běi jīng|Beijing
+上海|shàng hǎi|Shanghai
+国家|guó jiā|country
+洗手间|xǐ shǒu jiān|bathroom, toilet`,
+"Verbs":`去|qù|to go
+来|lái|to come
+看|kàn|to look, read, watch
+听|tīng|to listen, to hear
+说|shuō|to say, to speak
+买|mǎi|to buy
+卖|mài|to sell
+等|děng|to wait
+住|zhù|to live, to stay
+坐|zuò|to sit, to take transport
+做|zuò|to do, to make
+穿|chuān|to wear
+洗|xǐ|to wash
+睡觉|shuì jiào|to sleep
+跑步|pǎo bù|to run
+游泳|yóu yǒng|to swim
+跳舞|tiào wǔ|to dance
+唱歌|chàng gē|to sing
+喜欢|xǐ huan|to like
+知道|zhī dào|to know
+忘|wàng|to forget
+帮助|bāng zhù|to help
+告诉|gào su|to tell
+起床|qǐ chuáng|to wake up
+开车|kāi chē|to drive a vehicle`,
+"Describing Words":`大|dà|big
+小|xiǎo|small, little
+高|gāo|tall, high
+长|cháng|long
+快|kuài|fast
+慢|màn|slow
+新|xīn|new
+老|lǎo|old
+冷|lěng|cold
+热|rè|hot
+累|lèi|tired
+忙|máng|busy
+贵|guì|expensive
+便宜|pián yi|cheap
+远|yuǎn|far
+近|jìn|near
+难|nán|difficult, hard
+容易|róng yì|easy
+漂亮|piào liang|pretty, beautiful
+可爱|kě ài|cute, lovable
+高兴|gāo xìng|happy, pleased
+生气|shēng qì|angry
+重要|zhòng yào|important
+有名|yǒu míng|famous
+有意思|yǒu yì si|interesting`,
+"Directions & Colours":`北边|běi bian|north
+南边|nán bian|south
+东边|dōng bian|east
+西边|xī bian|west
+左边|zuǒ bian|left side
+右边|yòu bian|right side
+里边|lǐ bian|inside
+外边|wài bian|outside
+旁边|páng biān|next to, beside
+对面|duì miàn|opposite
+红色|hóng sè|red
+蓝色|lán sè|blue
+绿色|lǜ sè|green
+黄色|huáng sè|yellow
+白色|bái sè|white
+黑色|hēi sè|black`,
+"Animals, Things & Weather":`猫|māo|cat
+狗|gǒu|dog
+马|mǎ|horse
+鱼|yú|fish
+羊|yáng|sheep
+牛|niú|cattle, cow
+衣服|yī fu|clothes
+裤子|kù zi|trousers, pants
+裙子|qún zi|dress, skirt
+毛衣|máo yī|wool jumper
+手机|shǒu jī|mobile phone
+电脑|diàn nǎo|computer
+电视|diàn shì|television, TV
+电影|diàn yǐng|movie
+天气|tiān qì|weather
+下雨|xià yǔ|to rain
+下雪|xià xuě|to snow
+风|fēng|wind`};
+const W=[];for(const c in RAW)RAW[c].split("\n").forEach(l=>{const[h,p,e]=l.split("|");W.push({h,p,e,c})});
+const $=document.getElementById("app");
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cats=Object.keys(RAW);
+let st=null,locked=false,pref=ld("pref",{name:"",cat:"all",mode:"zh"});
+const wrongKey=n=>"wrong:"+(n||"student");
+const poolFor=(cat,name)=>{if(cat==="wrong"){const w=ld(wrongKey(name),[]);return W.map((x,i)=>w.includes(x.h)?i:-1).filter(i=>i>=0)}
+ return W.map((x,i)=>cat==="all"||x.c===cat?i:-1).filter(i=>i>=0)};
+
+function menu(){
+ const last=ld("last",null),wr=ld(wrongKey(pref.name),[]);
+ $.innerHTML=`<h1>NCEA Level 1 Chinese Vocab Game</h1>
+ <p class="sub">Words from the 2025 NCEA Level 1 Chinese (Mandarin) vocabulary list.</p>
+ <div class="card"><h2 style="margin-top:0">How to play</h2><ol>
+ <li>Enter your name and choose a topic and quiz direction.</li>
+ <li>Press <b>Start new quiz</b>. Tap the correct answer from four choices.</li>
+ <li>Wrong answers come back again later until you get them right.</li>
+ <li>Your score counts words you got right on the first try.</li>
+ <li>Press <b>Stop quiz</b> any time. Your progress is saved on this device and you can resume later.</li>
+ <li>Words you got wrong are saved in <b>Words I got wrong</b> so you can practise them.</li></ol></div>
+ <div class="card"><label for="nm">Student name</label><input id="nm" value="${esc(pref.name)}" placeholder="Your name">
+ <label for="ct">Topic</label><select id="ct"><option value="all">All topics (${W.length} words)</option>${cats.map(c=>`<option ${pref.cat===c?"selected":""} value="${esc(c)}">${esc(c)} (${RAW[c].split("\n").length})</option>`).join("")}</select>
+ <label for="md">Quiz direction</label><select id="md"><option value="zh" ${pref.mode==="zh"?"selected":""}>Chinese → English</option><option value="en" ${pref.mode==="en"?"selected":""}>English → Chinese</option></select>
+ <div class="row"><button class="p" id="go">Start new quiz</button><button id="rs" ${last?"":"disabled"}>Resume last quiz</button></div>
+ <div class="row"><button id="sd">Saved progress</button><button id="wg">Words I got wrong (${wr.length})</button></div></div>`;
+ const rd=()=>{pref={name:document.getElementById("nm").value.trim(),cat:document.getElementById("ct").value,mode:document.getElementById("md").value};sv("pref",pref)};
+ document.getElementById("go").onclick=()=>{rd();start(pref.cat)};
+ document.getElementById("rs").onclick=()=>{st=last;quiz()};
+ document.getElementById("sd").onclick=()=>{rd();saved()};
+ document.getElementById("wg").onclick=()=>{rd();wrong()};
+}
+function start(cat){
+ const ids=poolFor(cat,pref.name);
+ if(!ids.length){alert("No words to practise here yet.");return}
+ st={name:pref.name,cat,mode:pref.mode,q:sh(ids),total:ids.length,score:0,missed:[]};quiz();
+}
+function persist(){const k=(st.name||"student")+"|"+st.cat+"|"+st.mode;sv("last",st);const s=ld("saves",{});if(st.q.length)s[k]=st;else delete s[k];sv("saves",s)}
+function quiz(){
+ if(!st.q.length){done();return}
+ locked=false;const id=st.q[0],w=W[id];
+ const same=W.map((x,i)=>i).filter(i=>i!==id&&W[i].e!==w.e&&W[i].c===w.c);
+ const any=W.map((x,i)=>i).filter(i=>i!==id&&W[i].e!==w.e);
+ let ds=sh(same).slice(0,3);if(ds.length<3)ds=ds.concat(sh(any.filter(i=>!ds.includes(i))).slice(0,3-ds.length));
+ const opts=sh([id,...ds]);
+ const zh=st.mode==="zh";
+ $.innerHTML=`<div class="bar"><span>Score: <b>${st.score}</b></span><span>Remaining: <b>${st.q.length}</b></span></div>
+ <div class="card q">${zh?`<div class="hz">${w.h}</div><div class="py">${w.p}</div>`:`<div style="font-size:1.6rem;font-weight:600">${esc(w.e)}</div>`}</div>
+ <div class="opts">${opts.map(i=>`<button data-i="${i}">${zh?esc(W[i].e):W[i].h+" <span style='color:var(--mut)'>"+W[i].p+"</span>"}</button>`).join("")}</div>
+ <div class="fb" id="fb"></div>
+ <div class="row"><button class="p" id="nx" disabled>Next →</button><button id="sp">Stop quiz</button></div>`;
+ $.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>answer(b,+b.dataset.i,id));
+ document.getElementById("nx").onclick=quiz;
+ document.getElementById("sp").onclick=()=>{persist();menu()};
+}
+function answer(b,pick,id){
+ if(locked)return;locked=true;
+ const fb=document.getElementById("fb"),first=!st.missed.includes(id);
+ let wr=ld(wrongKey(st.name),[]);const h=W[id].h;
+ if(pick===id){b.classList.add("ok");fb.style.color="var(--ok)";fb.textContent="Correct!";
+  st.q.shift();if(first){st.score++;wr=wr.filter(x=>x!==h);sv(wrongKey(st.name),wr)}}
+ else{b.classList.add("no");$.querySelector(`.opts button[data-i="${id}"]`).classList.add("ok");
+  fb.style.color="var(--no)";fb.textContent="Not quite. This word will come back.";
+  if(first)st.missed.push(id);if(!wr.includes(h)){wr.push(h);sv(wrongKey(st.name),wr)}
+  st.q.shift();st.q.splice(Math.min(3,st.q.length),0,id)}
+ persist();document.getElementById("nx").disabled=false;
+}
+function done(){
+ persist();const wr=ld(wrongKey(st.name),[]);
+ $.innerHTML=`<div class="big">🎉</div><h1 style="text-align:center">Quiz complete!</h1>
+ <p class="sub" style="text-align:center">You got ${st.score} of ${st.total} right on the first try.</p>
+ <div class="row"><button class="p" id="ag">Play again</button><button id="mn">Back to menu</button></div>`;
+ document.getElementById("ag").onclick=()=>start(st.cat);
+ document.getElementById("mn").onclick=menu;
+}
+function saved(){
+ const s=ld("saves",{}),k=Object.keys(s);
+ $.innerHTML=`<h1>Saved progress</h1><p class="sub">Choose a quiz to continue.</p>`+(k.length?k.map((x,i)=>{const v=s[x];return `<div class="card"><b>${esc(v.name||"student")}</b> · ${esc(v.cat==="all"?"All topics":v.cat==="wrong"?"Words I got wrong":v.cat)} · ${v.mode==="zh"?"Chinese → English":"English → Chinese"}<br><span class="sub">${v.q.length} left · score ${v.score}</span><div class="row"><button data-k="${i}" class="p">Continue</button><button data-d="${i}">Delete</button></div></div>`}).join(""):`<div class="card">No saved quizzes yet.</div>`)+`<div class="row"><button id="bk">← Back to menu</button></div>`;
+ $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{st=s[k[+b.dataset.k]];quiz()});
+ $.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{delete s[k[+b.dataset.d]];sv("saves",s);saved()});
+ document.getElementById("bk").onclick=menu;
+}
+function wrong(){
+ const wr=ld(wrongKey(pref.name),[]),ws=W.filter(x=>wr.includes(x.h));
+ $.innerHTML=`<h1>Words I got wrong</h1><p class="sub">${ws.length?"Practise these until they stick.":"Nothing here yet. Great work!"}</p>
+ <div class="card">${ws.map(x=>`<div class="w"><span>${x.h} <small style="color:var(--mut)">${x.p}</small></span><span>${esc(x.e)}</span></div>`).join("")||"No words yet."}</div>
+ <div class="row"><button class="p" id="pr" ${ws.length?"":"disabled"}>Practise these words</button><button id="cl" ${ws.length?"":"disabled"}>Clear list</button><button id="bk">← Back to menu</button></div>`;
+ document.getElementById("pr").onclick=()=>start("wrong");
+ document.getElementById("cl").onclick=()=>{sv(wrongKey(pref.name),[]);wrong()};
+ document.getElementById("bk").onclick=menu;
+}
+menu();
+</script></body></html>
